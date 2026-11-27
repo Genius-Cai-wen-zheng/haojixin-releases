@@ -23,6 +23,17 @@
 
 以后有新版本，好记信会自己提醒，点「安装更新」就行。也可以从菜单「好记信 › 检查更新…」手动检查。
 
+## 在 Codex 里用好记信（可选）
+
+装好 App 以后，还可以在 Codex 里直接问：“整理一下微信里的新消息”“这周有哪些作业、考试和要交的东西？”“还有哪些事在等我决定？”。在「终端」里运行这两行，装上 Codex 插件「好记信」：
+
+```bash
+/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex plugin marketplace add Genius-Cai-wen-zheng/haojixin-releases
+/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex plugin add haojixin@haojixin-plugins
+```
+
+装好后重新打开 Codex，在插件列表里能看到「好记信」。
+
 ## 遇到问题
 
 菜单「帮助 › 报告问题…」写下发生了什么，好记信会在「下载」文件夹里生成一个问题报告（不含聊天内容），用微信发给开发者就行。

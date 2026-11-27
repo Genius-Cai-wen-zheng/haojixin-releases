@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "haojixin": {
+      "command": "/Applications/好记信.app/Contents/MacOS/Zhengli",
+      "args": [
+        "--mcp"
+      ]
+    }
+  }
+}

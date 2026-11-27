@@ -1,0 +1,20 @@
+{
+  "name": "haojixin-plugins",
+  "interface": {
+    "displayName": "好记信"
+  },
+  "plugins": [
+    {
+      "name": "haojixin",
+      "source": {
+        "source": "local",
+        "path": "./plugins/haojixin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
