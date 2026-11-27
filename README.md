@@ -11,7 +11,7 @@
 
 ## 安装
 
-1. 在 [Releases](../../releases/latest) 里下载最新的 `Haojixin-版本号.dmg`。
+1. 下载最新版：[Haojixin.dmg](https://github.com/Genius-Cai-wen-zheng/haojixin-releases/releases/latest/download/Haojixin.dmg)（也可以在 [Releases](../../releases/latest) 里找）。
 2. 打开 dmg，把「好记信」拖到「应用程序」。
 3. 第一次打开会被系统拦下（这个 App 没有经过苹果公证）：打开「系统设置 › 隐私与安全性」，往下找到好记信那一行，点「仍要打开」，再输入电脑密码。只需要这一次。
 
