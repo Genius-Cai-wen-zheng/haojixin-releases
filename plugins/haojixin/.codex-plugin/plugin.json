@@ -1,9 +1,9 @@
 {
   "name": "haojixin",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "好记信：把微信和 iMessage 里跟你有关的日程、待办和通知，整理进苹果日历、提醒事项和备忘录。",
   "author": {
-    "name": "好记信",
+    "name": "Genius",
     "url": "https://github.com/Genius-Cai-wen-zheng/haojixin-releases"
   },
   "homepage": "https://github.com/Genius-Cai-wen-zheng/haojixin-releases",
@@ -25,7 +25,7 @@
     "displayName": "好记信",
     "shortDescription": "把微信和 iMessage 里跟你有关的事，整理进日历、提醒事项和备忘录",
     "longDescription": "配合 Mac 上的「好记信」App 使用（先在 https://github.com/Genius-Cai-wen-zheng/haojixin-releases 下载安装）。好记信只读这台 Mac 上的微信和信息（iMessage）聊天记录，Codex 从新消息里找出跟你有关的日程、待办和只需知道的通知，写进苹果日历、提醒事项和备忘录：上课调课、开会考试进日历，交作业、带东西、填报名表进提醒事项，停水放假这类通知进备忘录。每一件都附着聊天原话，几个群里说的同一件事合成一条；拿不准的先问你，在 App 里点一下就能回答。写进去的都能撤销，你回答过的（比如哪个群的事放进哪个日历）会记住，下次照做。聊天记录留在你的 Mac 上，只把要整理的消息交给你自己账号里的 Codex。",
-    "developerName": "好记信",
+    "developerName": "Genius",
     "category": "Productivity",
     "capabilities": [
       "Interactive",
