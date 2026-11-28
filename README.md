@@ -34,6 +34,15 @@
 
 装好后重新打开 Codex，在插件列表里能看到「好记信」。
 
+**更新插件**：好记信 1.0.93 起可以在「设置 › 通用 › Codex 插件」里一键更新。也可以在「终端」里运行：
+
+```bash
+/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex plugin marketplace upgrade haojixin-plugins
+/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex plugin add haojixin@haojixin-plugins
+```
+
+然后重新打开 Codex。
+
 ## 遇到问题
 
 菜单「帮助 › 报告问题…」写下发生了什么，好记信会在「下载」文件夹里生成一个问题报告（不含聊天内容），用微信发给开发者就行。
