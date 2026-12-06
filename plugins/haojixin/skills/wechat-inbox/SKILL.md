@@ -171,6 +171,7 @@ description: 处理新的微信消息:把与用户有关的日程、待办和只
 - 不要了:`resolve_item(no, "dismiss", 用户原话)`;撤销已写入的:`resolve_item(no, "undo", 用户原话)`。
 - **删除类操作要用户本人确认**(撤销已写入、删除重复项、取消或停止重复、会撤下已写入项的 `merge_items`):好记信可能在 Codex 里弹出确认框,用户确认后才执行;不能弹框时会返回 `confirmation_no`、`confirmation_digest` 和一句说明,请原样告诉用户「打开好记信,在『待你决定』里核对并确认 #编号」。没收到执行成功的结果之前,不要说已经删了或撤销了。
 - 问题带着现成的回答(`open_items` 按顺序列出 `options`):用户选了其中一个,用 `answer_question(no, option=从 0 数的位置, user_words=用户原话, confirmation_digest=open_items 里这一条的 confirmation_digest)`,效果和在 App 里点那个按钮一样(包括「还没定」时写进提醒事项的那条待办)。摘要原样带回;事项在这期间变了会被拒绝,重新 `open_items` 看一眼再答。
+- 回答的 `action` 是 `fill`(带 `fields`,比如「已约好,补时间地点」)时,这个回答要先填上 `fields` 里的时间或地点才能写。用户在对话里说了具体的,用 `resolve_item(no, "write", 用户原话, changes={"start": …, "end": …, "location": …})` 写进去;没说具体的,请用户在好记信里点那个回答直接填,不要用 `answer_question` 空答(会被拒绝)。
 - 好记信原生引擎调整已写入事项时，区分用户这次亲自纠正和执行已采用的规则。执行规则用 `resolve_item(action="update", rule_key=remembered中的完整key, user_words=该规则当前完整value, changes=...)`；不要把执行旧规则记成一次新的手动修改。引擎会校验规则已被用户采用，并保留真实手动修改的保护。用户对这一条的直接纠正不传 `rule_key`。旧 Python 工具不支持这个参数，不能套用此路径。
 - 后台收到 `context.feedback` 中用户在 App 亲口说的长期规则，例如「以后这种课程的都放到课表日历里」，用 `remember(source="user",key="规则:课表日历",value="以后这种课程的都放到课表日历里",feedback_id=该条编号)`。只选本人明确的长期句，保留条件。需要概括、修改既有规则时，由学习任务引用反馈编号提建议。
 - 交互对话里，回答有以后还用得上的,马上 `remember(source="user")`:
