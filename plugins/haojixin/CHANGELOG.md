@@ -1,5 +1,16 @@
 # 好记信原生插件更新记录
 
+## 0.5.1（随好记信 1.2.4）
+
+### 插件说明
+
+- [收件箱处理说明](skills/wechat-inbox/SKILL.md)：放进 `skipped` 的每一条要写 `reason_type`，从 recorded、past、done、not_mine、casual、ad、unsure、other 里选，拿不准的才用 unsure。用户在「看过没记的」里按这个分类，拿不准的排在最前。
+
+### 需要好记信 App 1.2.4 起提供的能力
+
+- `submit` 的 `skipped[]` 接受 `reason_type`，好记信记下跳过的类别和依据消息的时间。旧版 App 不认这个字段，照旧收下其余内容。
+- 一件事被拒后，下一次新消息响应在 `previous_rejections` 里按 `retry_id` 给出上次的原因，提交回执的 `results[].correction_help` 给出怎么改。改了一次还交不上的，好记信记成跳过，不再卡住这一批。
+
 ## 0.5.0（随好记信 1.2.3）
 
 ### 插件说明

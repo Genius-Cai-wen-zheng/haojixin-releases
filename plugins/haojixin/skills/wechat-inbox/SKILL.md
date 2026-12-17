@@ -53,7 +53,7 @@ description: 处理新的微信消息:把与用户有关的日程、待办和只
    - `at_me` 是 @了用户;`at_all` 是 @所有人;`reply_to` 是引用预览，有时只有摘要;消息里出现 `context.you.names` 里的名字,也是在叫用户。
    - 上下文不够就用 `wechat_history` 往前翻,需要多少翻多少;群里的"收到""好的"要结合前文。为这一批找依据时给 `wechat_history` 带上这一批的 `batch_id`,翻出来的消息 key 才算这一批的,能放进 `evidence_keys`。
    - 涉及已有日程(改课、改会、换地点、取消)时,先用 `calendar_search` 在日历里找原来那条。
-4. 把这一批找到的所有事**一次性**交给 `submit(batch_id, items, done=true)`;什么都没有也要 `submit(batch_id, [], done=true)`。看过、像是一件事但决定不记的,放进 `skipped`(每条 `evidence_keys`、`what`、`why`),用户在 App 里能看到,觉得要记会告诉你;纯闲聊不用列。每条的 `evidence_keys` 填**真正作为依据的消息 key**(可以多条,包括 history 里找到的)。逐项看 `results[].error` 和 `results[].retry_id`，再核对 `rejected_items`（尚待修正）、`retry_items`（待重试的事项编号）与 `acked`（整批是否确认）。修正单项时原样带回 `retry_id`。明确跳过时在 `skipped` 里写 `retry_id`、`what` 和 `why`。只重交未成功的项。没有 `retry_items` 仍可能有拒绝项。条目问的是写进哪个账户(同名的日历、提醒列表、备忘录文件夹)时,让用户在 App 里选,不要替用户挑。
+4. 把这一批找到的所有事**一次性**交给 `submit(batch_id, items, done=true)`;什么都没有也要 `submit(batch_id, [], done=true)`。看过、像是一件事但决定不记的,放进 `skipped`(每条 `evidence_keys`、`what`、`why`、`reason_type`),用户在 App 里能看到,觉得要记会告诉你;纯闲聊不用列。reason_type 从 recorded（已记过）、past（已过去或过期）、done（已办完）、not_mine（别人的事）、casual（随口一提或没定）、ad（广告推广）、unsure（可能要记）、other（其他）里选。拿不准的才用 unsure。每条的 `evidence_keys` 填**真正作为依据的消息 key**(可以多条,包括 history 里找到的)。逐项看 `results[].error` 和 `results[].retry_id`，再核对 `rejected_items`（尚待修正）、`retry_items`（待重试的事项编号）与 `acked`（整批是否确认）。修正单项时原样带回 `retry_id`。明确跳过时在 `skipped` 里写 `retry_id`、`what` 和 `why`。只重交未成功的项。没有 `retry_items` 仍可能有拒绝项。条目问的是写进哪个账户(同名的日历、提醒列表、备忘录文件夹)时,让用户在 App 里选,不要替用户挑。
 5. 确认收到本批回执后，`truncated=true` 时再调用一次 `wechat_new_messages` 处理下一批。
 6. 最后给一段简短汇报(格式见下)。
 
