@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/Genius-Cai-wen-zheng/haojixin-releases/releases/latest"><img src="https://img.shields.io/github/v/release/Genius-Cai-wen-zheng/haojixin-releases?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2ea043" alt="最新版本"></a>
+  <a href="https://github.com/Genius-Cai-wen-zheng/haojixin-releases/tree/HEAD/plugins/haojixin"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FGenius-Cai-wen-zheng%2Fhaojixin-releases%2FHEAD%2Fplugins%2Fhaojixin%2F.codex-plugin%2Fplugin.json&amp;query=%24.version&amp;prefix=v&amp;label=Codex%20%E6%8F%92%E4%BB%B6&amp;color=412991" alt="Codex 插件版本"></a>
   <img src="https://img.shields.io/badge/macOS-27%2B-black?logo=apple" alt="macOS 27 或更新">
   <img src="https://img.shields.io/badge/%E6%95%B4%E7%90%86%E7%94%A8-%E4%BD%A0%E8%87%AA%E5%B7%B1%E7%9A%84%20Codex-412991" alt="整理用你自己的 Codex">
 </p>
